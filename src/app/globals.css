@@ -1,42 +1,71 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@import "./variables.css";
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+/* Reset & Universal Styles  */
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
+*,
+*::before,
+*::after {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--headerHeight);
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  font-size: var(--fontSize, 16px);
+  font-family: var(--fontStack, 'open sans', sans-serif);
+  color: var(--txtColor, #333);
+  background-color: var(--bgColor, #f4f4f4);
+  line-height: var(--lineHeight, 1.6);
+  padding: var(--bodyPadding, 0.5rem 0);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================================
+   Headings & Typography
+======================================== */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--accentColor, #333);
+  font-weight: var(--headingFontWeight, 400);
+  line-height: var(--headingLineHeight, 1.2);
+  padding: var(--headingPadding, 10px 0);
+  margin: var(--headingMargin, 10px);
+  text-wrap: pretty;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+h3 {
+  font-size: 20px;
+}
+
+p, li, figcaption {
+  text-wrap: pretty;
+  max-width: 65ch;
 }
 
 a {
-  color: inherit;
+  color: var(--accentColor, #0070f3);
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+a:hover,
+a:focus {
+  text-decoration: underline;
 }
